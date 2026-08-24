@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déclaration de grève — CGT French Bee</title>
+<style>
+  :root{
+    --rouge:#E30613;
+    --rouge-fonce:#A80410;
+    --or:#FFD700;
+    --creme:#FAF2E4;
+    --encre:#1A1410;
+    --gris:#6b6258;
+    --blanc:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--creme);
+    color:var(--encre);
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+
+  /* ---- HEADER / LOGO RECREATION ---- */
+  header{
+    background:var(--rouge);
+    padding:28px 0 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute;
+    right:-40px;top:-40px;
+    width:180px;height:180px;
+    border:10px solid rgba(255,255,255,0.08);
+    border-radius:50%;
+  }
+  .logo-block{
+    display:flex;
+    align-items:baseline;
+    gap:2px;
+    font-family:Georgia,'Times New Roman',serif;
+    font-style:italic;
+    color:var(--or);
+    font-size:22px;
+    line-height:1;
+  }
+  .logo-cgt{
+    font-family:Arial Black,Arial,sans-serif;
+    font-style:normal;
+    font-weight:900;
+    color:var(--blanc);
+    font-size:44px;
+    letter-spacing:-1px;
+    line-height:0.9;
+    margin-top:2px;
+  }
+  .logo-fb{
+    color:var(--blanc);
+    font-weight:800;
+    letter-spacing:3px;
+    font-size:15px;
+    margin-top:4px;
+    text-transform:uppercase;
+    border-top:2px solid var(--or);
+    display:inline-block;
+    padding-top:4px;
+  }
+  .eyebrow{
+    color:var(--or);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:12px;
+    font-weight:700;
+    margin:18px 0 6px;
+  }
+  h1{
+    color:var(--blanc);
+    font-size:30px;
+    line-height:1.08;
+    margin:0 0 4px;
+    font-weight:900;
+    letter-spacing:-0.5px;
+  }
+  .subhead{
+    color:var(--creme);
+    font-size:15px;
+    margin-top:8px;
+    max-width:46ch;
+  }
+  .dates-pill{
+    display:inline-block;
+    margin-top:16px;
+    background:var(--encre);
+    color:var(--or);
+    font-weight:700;
+    font-size:14px;
+    padding:8px 14px;
+    border-radius:3px;
+    letter-spacing:0.3px;
+  }
+
+  /* ---- SECTIONS ---- */
+  section{padding:26px 0;border-bottom:1px solid #e8ddc9;}
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    color:var(--rouge);
+    font-weight:800;
+    margin:0 0 14px;
+  }
+  p{margin:0 0 12px;font-size:15px;}
+  .fine{font-size:13px;color:var(--gris);}
+  .deadline-text{
+    font-size:19px;
+    font-weight:800;
+    color:var(--rouge);
+    line-height:1.4;
+    margin-top:2px;
+  }
+  .deadline-text .hl{
+    background:var(--or);
+    color:var(--encre);
+    padding:2px 6px;
+    border-radius:3px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+
+  /* ---- COUNTDOWN / DEPARTURE BOARD ---- */
+  .board{
+    background:var(--encre);
+    border-radius:6px;
+    padding:18px;
+    display:flex;
+    gap:10px;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .flap{
+    flex:1;
+    text-align:center;
+  }
+  .flap .num{
+    font-family:'Courier New',monospace;
+    font-weight:800;
+    font-size:26px;
+    color:var(--or);
+    background:#000;
+    border-radius:4px;
+    padding:8px 2px;
+    display:block;
+    letter-spacing:1px;
+  }
+  .flap .lbl{
+    color:var(--creme);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-top:6px;
+    display:block;
+  }
+  .board-status{
+    text-align:center;
+    color:var(--rouge);
+    font-size:16px;
+    font-weight:800;
+    margin-top:2px;
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+  }
+
+  /* ---- FORM ---- */
+  label{
+    display:block;
+    font-size:12px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    color:var(--encre);
+    margin:14px 0 6px;
+  }
+  input[type=text], input[type=date]{
+    width:100%;
+    padding:12px 12px;
+    border:2px solid #e0d5bd;
+    border-radius:4px;
+    font-size:16px;
+    font-family:inherit;
+    background:var(--blanc);
+    color:var(--encre);
+  }
+  input:focus{
+    outline:none;
+    border-color:var(--rouge);
+  }
+  .row2{display:flex;gap:10px;}
+  .row2 > div{flex:1;}
+
+  /* ---- PREVIEW ---- */
+  .preview{
+    background:var(--blanc);
+    border:2px solid var(--encre);
+    border-radius:6px;
+    padding:16px;
+    font-family:'Courier New',monospace;
+    font-size:13px;
+    white-space:pre-wrap;
+    margin-top:16px;
+    color:var(--encre);
+  }
+  .preview .to-line{color:var(--gris);font-family:Arial,sans-serif;font-size:12px;margin-bottom:8px;}
+
+  /* ---- BUTTONS ---- */
+  .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  button{
+    flex:1;
+    min-width:150px;
+    border:none;
+    border-radius:4px;
+    padding:14px 16px;
+    font-size:14px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--rouge);color:var(--blanc);}
+  .btn-primary:hover{background:var(--rouge-fonce);}
+  .btn-secondary{background:var(--or);color:var(--encre);}
+  .btn-secondary:hover{background:#e6c200;}
+  .copied-msg{
+    display:none;
+    text-align:center;
+    color:var(--rouge);
+    font-weight:700;
+    font-size:13px;
+    margin-top:8px;
+  }
+
+  /* ---- INFO CARDS ---- */
+  .card{
+    background:var(--blanc);
+    border-left:4px solid var(--rouge);
+    padding:12px 14px;
+    margin-bottom:10px;
+    border-radius:0 4px 4px 0;
+  }
+  .card b{color:var(--rouge);}
+
+  footer{
+    text-align:center;
+    padding:24px 18px 0;
+  }
+  footer .sign{
+    font-weight:900;
+    color:var(--rouge);
+    font-size:16px;
+    letter-spacing:0.5px;
+  }
+  footer .contact{
+    font-size:13px;
+    color:var(--gris);
+    margin-top:6px;
+  }
+  .warn{
+    font-size:12px;
+    color:var(--gris);
+    text-align:center;
+    margin-top:18px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo-block">
+      <span>la</span>
+      <span class="logo-cgt">cgt</span>
+    </div>
+    <span class="logo-fb">French Bee</span>
+    <div class="eyebrow">Outil de déclaration individuelle</div>
+    <h1>Je me déclare gréviste</h1>
+    <p class="subhead">Calcule ta date limite légale, remplis tes informations, et envoie ta déclaration en un geste.</p>
+    <div class="dates-pill">Grève PNC · 27 → 31 août 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <h2>Le cadre légal</h2>
+    <div class="card">
+      Chaque PNC qui souhaite participer doit envoyer une déclaration individuelle à l'entreprise <b>au plus tard 48h avant le début</b> de sa première activité concernée par le mouvement.
+    </div>
+    <div class="card">
+      Le délai se calcule sur le <b>jour</b> où commence ton activité — pas sur l'heure exacte de ton vol.
+    </div>
+    <div class="card">
+      Faire grève suspend ton contrat de travail le temps de ta participation, sans sanction possible. Tu n'as pas besoin d'être syndiqué·e pour te déclarer.
+    </div>
+    <p class="fine">Article L.1114-3 du Code des transports. La CGT French Bee reste disponible pour répondre à toute question sur tes droits.</p>
+  </section>
+
+  <section>
+    <h2>Ta date limite</h2>
+    <label for="startDate">Premier jour de ton activité concernée</label>
+    <input type="date" id="startDate" min="2026-08-25" max="2026-09-05" value="2026-08-27">
+
+    <div class="board" id="board">
+      <div class="flap"><span class="num" id="d-days">--</span><span class="lbl">jours</span></div>
+      <div class="flap"><span class="num" id="d-hours">--</span><span class="lbl">heures</span></div>
+      <div class="flap"><span class="num" id="d-mins">--</span><span class="lbl">min</span></div>
+    </div>
+    <p class="board-status" id="boardStatus">Sélectionne ta date pour voir ton délai</p>
+    <p class="deadline-text" id="deadlineText"></p>
+  </section>
+
+  <section>
+    <h2>Ta déclaration</h2>
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" placeholder="Ton nom">
+
+    <label for="prenom">Prénom</label>
+    <input type="text" id="prenom" placeholder="Ton prénom">
+
+    <label for="matricule">Matricule / ID Number</label>
+    <input type="text" id="matricule" placeholder="Ton numéro d'identification">
+
+    <div class="row2">
+      <div>
+        <label for="dateFin">Dernier jour déclaré (optionnel)</label>
+        <input type="date" id="dateFin" min="2026-08-25" max="2026-09-05">
+      </div>
+    </div>
+
+    <div class="preview" id="preview"></div>
+
+    <div class="actions">
+      <button class="btn-secondary" id="copyBtn">Copier le texte</button>
+      <button class="btn-primary" id="mailBtn">Ouvrir dans ma messagerie</button>
+    </div>
+    <p class="copied-msg" id="copiedMsg">✓ Texte copié</p>
+    <p class="fine" style="margin-top:14px;">À envoyer depuis <b>ta messagerie professionnelle</b> à <b>hr@frenchbee.com</b>, avec copie à <b>cgt.frenchbee@gmail.com</b> et <b>grevepnc26@gmail.com</b>.</p>
+  </section>
+
+  <section>
+    <h2>Bon à savoir</h2>
+    <div class="card"><b>Pendant la grève</b> — pas de vol, de mise en place ou d'activité professionnelle. Tu n'as pas à répondre aux sollicitations liées à ton activité.</div>
+    <div class="card"><b>En repos ou en congés</b> — aucune démarche si tu ne participes pas ; sinon, la déclaration suffit.</div>
+    <div class="card"><b>Changement d'avis</b> — informe l'entreprise au moins 24h avant ta reprise effective.</div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="sign">La CGT French Bee</div>
+  <div class="contact">cgt.frenchbee@gmail.com · @cgt.frenchbee</div>
+  <p class="warn">Outil indépendant réalisé par la CGT French Bee. Vérifie toujours ton planning exact avant d'envoyer ta déclaration.</p>
+</footer>
+
+<script>
+  const startInput = document.getElementById('startDate');
+  const dFin = document.getElementById('dateFin');
+  const nom = document.getElementById('nom');
+  const prenom = document.getElementById('prenom');
+  const matricule = document.getElementById('matricule');
+  const preview = document.getElementById('preview');
+  const dDays = document.getElementById('d-days');
+  const dHours = document.getElementById('d-hours');
+  const dMins = document.getElementById('d-mins');
+  const boardStatus = document.getElementById('boardStatus');
+  const deadlineText = document.getElementById('deadlineText');
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+
+  function frenchDate(d){
+    return d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+  }
+
+  function updateCountdown(){
+    const val = startInput.value;
+    if(!val){ return; }
+    // Interpret the selected date as midnight Paris time (start of the activity day)
+    const start = new Date(val + 'T00:00:00');
+    const deadline = new Date(start.getTime() - 48*60*60*1000 - 60*1000);
+    deadlineText.innerHTML = 'Déclaration à envoyer avant le <span class="hl">' + frenchDate(deadline) + ' à ' + pad(deadline.getHours()) + 'h' + pad(deadline.getMinutes()) + '</span> (heure de Paris), soit 48h avant le début de ta journée d\'activité.';
+
+    const now = new Date();
+    const diff = deadline.getTime() - now.getTime();
+
+    if(diff <= 0){
+      dDays.textContent = '00';
+      dHours.textContent = '00';
+      dMins.textContent = '00';
+      boardStatus.textContent = 'Délai de déclaration dépassé pour cette date — choisis un autre jour ou vérifie ton planning.';
+      boardStatus.style.color = '#E30613';
+    } else {
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const mins = Math.floor((diff / (1000*60)) % 60);
+      dDays.textContent = pad(days);
+      dHours.textContent = pad(hours);
+      dMins.textContent = pad(mins);
+      boardStatus.textContent = 'avant ta date limite de déclaration';
+      boardStatus.style.color = '#E30613';
+    }
+    updatePreview();
+  }
+
+  function updatePreview(){
+    const start = startInput.value ? frenchDate(new Date(startInput.value+'T00:00:00')) : '[date de début]';
+    const fin = dFin.value ? frenchDate(new Date(dFin.value+'T00:00:00')) : null;
+    const n = nom.value || '[Nom]';
+    const p = prenom.value || '[Prénom]';
+    const m = matricule.value || '[ID Number]';
+
+    let body = 'Objet : Déclaration individuelle de participation à la grève\n\n';
+    body += 'Madame, Monsieur,\n\n';
+    body += 'Par la présente, je vous informe de mon intention de participer au mouvement de grève PNC.\n\n';
+    body += 'Nom : ' + n + '\n';
+    body += 'Prénom : ' + p + '\n';
+    body += 'ID Number : ' + m + '\n\n';
+    body += 'Période de grève déclarée : à compter du ' + start + (fin ? ' jusqu\'au ' + fin : '') + '.\n\n';
+    body += 'Cordialement,\n' + p + ' ' + n;
+
+    preview.innerHTML = '<div class="to-line">À : hr@frenchbee.com<br>Cc : cgt.frenchbee@gmail.com, grevepnc26@gmail.com</div>' + body.replace(/</g,'&lt;');
+    preview.dataset.raw = body;
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    const text = preview.dataset.raw || '';
+    navigator.clipboard.writeText(text).then(function(){
+      const msg = document.getElementById('copiedMsg');
+      msg.style.display = 'block';
+      setTimeout(function(){ msg.style.display = 'none'; }, 2000);
+    });
+  });
+
+  document.getElementById('mailBtn').addEventListener('click', function(){
+    const text = preview.dataset.raw || '';
+    const subject = encodeURIComponent('Déclaration individuelle de participation à la grève');
+    const bodyEnc = encodeURIComponent(text);
+    window.location.href = 'mailto:hr@frenchbee.com?cc=' + encodeURIComponent('cgt.frenchbee@gmail.com,grevepnc26@gmail.com') + '&subject=' + subject + '&body=' + bodyEnc;
+  });
+
+  [startInput, dFin, nom, prenom, matricule].forEach(function(el){
+    el.addEventListener('input', function(){
+      updateCountdown();
+    });
+  });
+
+  updateCountdown();
+  setInterval(updateCountdown, 60000);
+</script>
+
+</body>
+</html>
