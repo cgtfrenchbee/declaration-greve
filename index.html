@@ -124,7 +124,8 @@
     font-weight:800;
     color:var(--rouge);
     line-height:1.4;
-    margin-top:2px;
+    margin-top:16px;
+    margin-bottom:4px;
   }
   .deadline-text .hl{
     background:var(--or);
@@ -313,20 +314,6 @@
   </section>
 
   <section>
-    <h2>Ta date limite</h2>
-    <label for="startDate">Premier jour de ton activité concernée</label>
-    <input type="date" id="startDate" min="2026-08-25" max="2026-09-05" value="2026-08-27">
-
-    <div class="board" id="board">
-      <div class="flap"><span class="num" id="d-days">--</span><span class="lbl">jours</span></div>
-      <div class="flap"><span class="num" id="d-hours">--</span><span class="lbl">heures</span></div>
-      <div class="flap"><span class="num" id="d-mins">--</span><span class="lbl">min</span></div>
-    </div>
-    <p class="board-status" id="boardStatus">Sélectionne ta date pour voir ton délai</p>
-    <p class="deadline-text" id="deadlineText"></p>
-  </section>
-
-  <section>
     <h2>Ta déclaration</h2>
     <label for="nom">Nom</label>
     <input type="text" id="nom" placeholder="Ton nom">
@@ -337,12 +324,13 @@
     <label for="matricule">Matricule / ID Number</label>
     <input type="text" id="matricule" placeholder="Ton numéro d'identification">
 
-    <div class="row2">
-      <div>
-        <label for="dateFin">Dernier jour déclaré (optionnel)</label>
-        <input type="date" id="dateFin" min="2026-08-25" max="2026-09-05">
-      </div>
-    </div>
+    <label for="startDate">Premier jour de grève</label>
+    <input type="date" id="startDate" min="2026-08-25" max="2026-09-05" value="2026-08-27">
+
+    <label for="dateFin">Dernier jour de grève</label>
+    <input type="date" id="dateFin" min="2026-08-25" max="2026-09-05">
+
+    <p class="deadline-text" id="deadlineText"></p>
 
     <div class="preview" id="preview"></div>
 
@@ -351,7 +339,7 @@
       <button class="btn-primary" id="mailBtn">Ouvrir dans ma messagerie</button>
     </div>
     <p class="copied-msg" id="copiedMsg">✓ Texte copié</p>
-    <p class="fine" style="margin-top:14px;">À envoyer depuis <b>ta messagerie professionnelle</b> à <b>hr@frenchbee.com</b>, avec copie à <b>cgt.frenchbee@gmail.com</b> et <b>grevepnc26@gmail.com</b>.</p>
+    <p class="fine" style="margin-top:14px;">À envoyer depuis <b>ta messagerie professionnelle</b> à <b>strikecabincrew@frenchbee.com</b>, avec copie à <b>hr@frenchbee.com</b>, <b>cgt.frenchbee@gmail.com</b> et <b>grevefbu2026@gmail.com</b>.</p>
   </section>
 
   <section>
@@ -376,10 +364,6 @@
   const prenom = document.getElementById('prenom');
   const matricule = document.getElementById('matricule');
   const preview = document.getElementById('preview');
-  const dDays = document.getElementById('d-days');
-  const dHours = document.getElementById('d-hours');
-  const dMins = document.getElementById('d-mins');
-  const boardStatus = document.getElementById('boardStatus');
   const deadlineText = document.getElementById('deadlineText');
 
   function pad(n){ return String(n).padStart(2,'0'); }
@@ -388,42 +372,32 @@
     return d.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
   }
 
-  function updateCountdown(){
+  function updateDeadline(){
     const val = startInput.value;
-    if(!val){ return; }
-    // Interpret the selected date as midnight Paris time (start of the activity day)
+    if(!val){
+      deadlineText.innerHTML = '';
+      updatePreview();
+      return;
+    }
+    // Interpret the selected date as midnight Paris time (start of the strike day)
     const start = new Date(val + 'T00:00:00');
     const deadline = new Date(start.getTime() - 48*60*60*1000 - 60*1000);
-    deadlineText.innerHTML = 'Déclaration à envoyer avant le <span class="hl">' + frenchDate(deadline) + ' à ' + pad(deadline.getHours()) + 'h' + pad(deadline.getMinutes()) + '</span> (heure de Paris), soit 48h avant le début de ta journée d\'activité.';
-
-    const now = new Date();
-    const diff = deadline.getTime() - now.getTime();
-
-    if(diff <= 0){
-      dDays.textContent = '00';
-      dHours.textContent = '00';
-      dMins.textContent = '00';
-      boardStatus.textContent = 'Délai de déclaration dépassé pour cette date — choisis un autre jour ou vérifie ton planning.';
-      boardStatus.style.color = '#E30613';
-    } else {
-      const days = Math.floor(diff / (1000*60*60*24));
-      const hours = Math.floor((diff / (1000*60*60)) % 24);
-      const mins = Math.floor((diff / (1000*60)) % 60);
-      dDays.textContent = pad(days);
-      dHours.textContent = pad(hours);
-      dMins.textContent = pad(mins);
-      boardStatus.textContent = 'avant ta date limite de déclaration';
-      boardStatus.style.color = '#E30613';
-    }
+    deadlineText.innerHTML = 'Date limite de déclaration à envoyer avant le <span class="hl">' + frenchDate(deadline) + ' à ' + pad(deadline.getHours()) + 'h' + pad(deadline.getMinutes()) + '</span> (heure de Paris), soit 48h avant le début de ta journée de grève.';
     updatePreview();
   }
 
   function updatePreview(){
-    const start = startInput.value ? frenchDate(new Date(startInput.value+'T00:00:00')) : '[date de début]';
-    const fin = dFin.value ? frenchDate(new Date(dFin.value+'T00:00:00')) : null;
     const n = nom.value || '[Nom]';
     const p = prenom.value || '[Prénom]';
     const m = matricule.value || '[ID Number]';
+
+    let periode = '[date de début]';
+    if(startInput.value){
+      periode = frenchDate(new Date(startInput.value+'T00:00:00')) + ' à 00h01';
+    }
+    if(dFin.value){
+      periode += ', jusqu\'au ' + frenchDate(new Date(dFin.value+'T00:00:00')) + ' à 23h59';
+    }
 
     let body = 'Objet : Déclaration individuelle de participation à la grève\n\n';
     body += 'Madame, Monsieur,\n\n';
@@ -431,10 +405,10 @@
     body += 'Nom : ' + n + '\n';
     body += 'Prénom : ' + p + '\n';
     body += 'ID Number : ' + m + '\n\n';
-    body += 'Période de grève déclarée : à compter du ' + start + (fin ? ' jusqu\'au ' + fin : '') + '.\n\n';
+    body += 'Période de grève déclarée : à compter du ' + periode + ' (heure de Paris).\n\n';
     body += 'Cordialement,\n' + p + ' ' + n;
 
-    preview.innerHTML = '<div class="to-line">À : hr@frenchbee.com<br>Cc : cgt.frenchbee@gmail.com, grevepnc26@gmail.com</div>' + body.replace(/</g,'&lt;');
+    preview.innerHTML = '<div class="to-line">À : strikecabincrew@frenchbee.com<br>Cc : hr@frenchbee.com, cgt.frenchbee@gmail.com, grevefbu2026@gmail.com</div>' + body.replace(/</g,'&lt;');
     preview.dataset.raw = body;
   }
 
@@ -451,17 +425,16 @@
     const text = preview.dataset.raw || '';
     const subject = encodeURIComponent('Déclaration individuelle de participation à la grève');
     const bodyEnc = encodeURIComponent(text);
-    window.location.href = 'mailto:hr@frenchbee.com?cc=' + encodeURIComponent('cgt.frenchbee@gmail.com,grevepnc26@gmail.com') + '&subject=' + subject + '&body=' + bodyEnc;
+    window.location.href = 'mailto:strikecabincrew@frenchbee.com?cc=' + encodeURIComponent('hr@frenchbee.com,cgt.frenchbee@gmail.com,grevefbu2026@gmail.com') + '&subject=' + subject + '&body=' + bodyEnc;
   });
 
   [startInput, dFin, nom, prenom, matricule].forEach(function(el){
     el.addEventListener('input', function(){
-      updateCountdown();
+      updateDeadline();
     });
   });
 
-  updateCountdown();
-  setInterval(updateCountdown, 60000);
+  updateDeadline();
 </script>
 
 </body>
